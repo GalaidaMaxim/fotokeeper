@@ -1,5 +1,8 @@
 from flask import Flask, render_template, request
+import time
+from mamory_control import Memory
 
+memory = Memory()
 app = Flask(__name__)
 
 
@@ -16,7 +19,10 @@ def add():
 @app.route("/addphoto", methods=["POST"])
 def addphoto():
     photo = request.files.get("photo")
-    print(photo.filename)
+    name = request.form.get("name")
+    filename = f"./uploads/{int(time.time())}{photo.filename}"
+    photo.save(filename)
+    memory.add_photo(filename, name)
     return "OK"
 
 

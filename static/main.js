@@ -11,8 +11,6 @@ close.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keyup", (event) => {
-  console.log(event.key);
-
   if (event.key === "Escape") {
     sidebar.classList.add("hidden");
   }

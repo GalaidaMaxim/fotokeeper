@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{url_for("static", filename="style.css")}}">
+    <title>Document</title>
+  </head>
+  <body>
+    {% include "./header.html"%}
+    <main>
+        <form class="addPhoto">
+            <div>
+                <label for="name">Ім'я фото</label>
+                <input name="name" id="name" type="text">
+            </div>
+            <div>
+                <input name="photo" type="file">
+            </div>
+            <div>
+                <button type="submit">Відправити</button>
+            </div>
+        </form>
+    </main>
+    {% include "./sidebar.html"%}
+    <script src="{{url_for("static", filename="./createPhoto.js")}}"></script>
+  </body>
+</html>
