@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import time
 from mamory_control import Memory
 
@@ -9,6 +9,20 @@ app = Flask(__name__)
 @app.route("/")
 def main():
     return render_template("index.html")
+
+@app.route("/uploads/<path:filename>")
+def host_upload(filename):
+    return send_from_directory("uploads", filename)
+
+
+@app.route("/photos")
+def photos():
+    return render_template("photolist.html")
+
+
+@app.route("/photodata")
+def photodata():
+    return jsonify(memory.photos)
 
 
 @app.route("/add")
